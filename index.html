@@ -422,8 +422,13 @@
 <section class="section band band-white" id="BibTeX">
   <div class="container is-max-widescreen content">
     <h2 class="title">BibTeX</h2>
-    <figure class="citation-block">
-    <figcaption><span>BibTeX</span><button type="button" class="citation-copy">Copy</button></figcaption>
+    <div class="bibtex-card">
+    <button class="copy-btn" id="copy-bibtex" type="button" aria-label="Copy BibTeX" title="Copy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    </button>
     <pre><code id="bibtex-code">@inproceedings{lam2026importance,
   title     = {Importance-Aware Pruning for Diffusion Models},
   author    = {Lam, Ba-Thinh and Das, Srijan and Le, Hieu},
@@ -432,7 +437,7 @@
   eprint    = {2607.20048},
   archivePrefix = {arXiv}
 }</code></pre>
-    </figure>
+    </div>
   </div>
 </section>
 

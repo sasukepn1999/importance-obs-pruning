@@ -311,26 +311,23 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // BibTeX copy button
 document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.querySelector(".citation-copy");
+  const btn = document.getElementById("copy-bibtex");
   if (!btn) return;
   const code = document.getElementById("bibtex-code");
   let revert;
-  const confirmCopy = (msg) => {
-    btn.textContent = msg;
+  const done = () => {
+    btn.classList.add("copied");
     clearTimeout(revert);
-    revert = setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+    revert = setTimeout(() => btn.classList.remove("copied"), 2000);
   };
   btn.addEventListener("click", () => {
-    if (!navigator.clipboard) {
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      const sel = window.getSelection();
-      sel.removeAllRanges(); sel.addRange(range);
-      confirmCopy("Select + copy");
-      return;
+    const text = code.textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(done, () => {});
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove(); done();
     }
-    navigator.clipboard.writeText(code.textContent).then(
-      () => confirmCopy("Copied"),
-      () => confirmCopy("Copy failed"));
   });
 });
