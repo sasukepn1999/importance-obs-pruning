@@ -494,6 +494,16 @@ img { display: block; }
 
 /* ---------------- BibTeX / footer ---------------- */
 #BibTeX pre { background: #f5f5f5; border-radius: 8px; font-size: 0.85rem; }
+.bibtex-wrap { position: relative; }
+.copy-bib {
+  position: absolute; top: 0.6rem; right: 0.6rem; z-index: 1;
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.3rem 0.7rem; font-size: 0.8rem; cursor: pointer;
+  color: var(--ink); background: #fff; border: 1px solid #ddd; border-radius: 6px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.copy-bib:hover { color: var(--accent); border-color: var(--accent); }
+.copy-bib.copied { color: #fff; background: var(--accent); border-color: var(--accent); }
 .footer { background: #fafafa; padding: 2rem 1.5rem; }
 
 /* ---------------- Responsive ---------------- */

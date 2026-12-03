@@ -308,3 +308,23 @@ document.addEventListener("DOMContentLoaded", () => {
   buildGallery();
   buildSignalViewer();
 });
+
+// BibTeX copy button
+document.addEventListener("DOMContentLoaded", () => {
+  const btn = document.querySelector(".copy-bib");
+  if (!btn) return;
+  const label = btn.querySelector("span");
+  const icon = btn.querySelector("i");
+  btn.addEventListener("click", async () => {
+    const text = document.getElementById("bibtex-code").innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }
+    btn.classList.add("copied"); label.textContent = "Copied"; icon.className = "fas fa-check";
+    setTimeout(() => { btn.classList.remove("copied"); label.textContent = "Copy"; icon.className = "far fa-copy"; }, 1800);
+  });
+});
