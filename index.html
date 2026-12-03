@@ -38,7 +38,7 @@
 
           <h1 class="title publication-title-fancy">
             <span class="highlight-green">Importance-Aware</span><br>
-            Pruning for Diffusion Models
+            <span class="abbr-highlight">Pruning</span> for Diffusion Models
           </h1>
 
           <div class="authors-fancy">
@@ -159,10 +159,9 @@
         <div class="box-fancy step-card">
           <span class="step-num">1</span>
           <h3 class="title is-5">Compute an importance map</h3>
-          <p>Take the CFG difference, average its magnitude over the $C$ channels, and min-max normalize:</p>
+          <p>Take the CFG difference and average its magnitude over the $C$ channels:</p>
           <p class="eq">$$\Delta_t = \epsilon_\theta(\mathbf{x}_t,t,y) - \epsilon_\theta(\mathbf{x}_t,t,\varnothing)$$</p>
-          <p class="eq">$$\tilde M_t = \frac{1}{C}\sum_{k=1}^{C}\big|\Delta_{t,k}\big|$$</p>
-          <p class="eq">$$M_t = \frac{\tilde M_t - \min \tilde M_t}{\max \tilde M_t - \min \tilde M_t + \epsilon}$$</p>
+          <p class="eq">$$M_t = \frac{1}{C}\sum_{k=1}^{C}\big|\Delta_{t,k}\big|$$</p>
           <p class="is-size-7 has-text-grey">Canny edges or detector boxes can replace $M_t$.</p>
         </div>
       </div>
