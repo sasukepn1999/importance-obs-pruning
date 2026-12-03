@@ -504,7 +504,9 @@ img { display: block; }
 .copy-btn:hover { background: #cbd5e1; }
 .copy-btn svg { width: 16px; height: 16px; stroke: #64748b; }
 .copy-btn.copied { background: #10b981; }
-.copy-btn.copied svg { stroke: #fff; }
+.copy-btn.copied svg { display: none; }
+.copy-label { display: none; font-size: 0.8rem; font-weight: 600; line-height: 16px; color: #fff; padding: 0 4px; }
+.copy-btn.copied .copy-label { display: inline; }
 .footer { background: #fafafa; padding: 2rem 1.5rem; }
 
 /* ---------------- Responsive ---------------- */
