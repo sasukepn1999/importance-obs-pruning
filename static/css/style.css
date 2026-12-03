@@ -493,24 +493,21 @@ img { display: block; }
 .gm-dense p { text-align: center; font-size: 0.8rem; color: #888; margin-top: 4px; }
 
 /* ---------------- BibTeX / footer ---------------- */
-#BibTeX pre { background: #f5f5f5; border-radius: 8px; font-size: 0.85rem; }
-.bibtex-wrap { position: relative; }
-.copy-bib {
-  position: absolute; top: 8px; right: 8px; z-index: 1;
-  width: 32px; height: 32px; padding: 0; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  color: #59636e; background: #f6f8fa;
-  border: 1px solid #d1d9e0; border-radius: 6px;
-  opacity: 0; transition: opacity 0.15s, background 0.15s, color 0.15s;
+#BibTeX .citation-block { margin: 0; text-align: left; border: 1px solid #ccc; border-radius: 8px; overflow: hidden; background: #fff; }
+#BibTeX .citation-block figcaption {
+  font-style: normal;
+  display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 0 12px 0 21px; border-bottom: 1px solid #ccc; background: #f3f3f3; color: #666;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem; letter-spacing: .08em; text-transform: uppercase;
 }
-.copy-bib svg { fill: currentColor; }
-.copy-bib .octicon-check { display: none; }
-.bibtex-wrap:hover .copy-bib, .copy-bib:focus-visible, .copy-bib.copied { opacity: 1; }
-.copy-bib:hover { background: #eff2f5; color: #1f2328; }
-.copy-bib.copied { color: #1a7f37; }
-.copy-bib.copied .octicon-copy { display: none; }
-.copy-bib.copied .octicon-check { display: inline; }
-@media (hover: none) { .copy-bib { opacity: 1; } }
+.citation-copy {
+  padding: 6px 11px; border: 1px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink);
+  cursor: pointer; font-family: inherit; font-size: inherit; letter-spacing: inherit;
+  text-transform: uppercase; white-space: nowrap; transition: background 0.15s, color 0.15s;
+}
+.citation-copy:hover { background: var(--ink); color: #fff; }
+#BibTeX .citation-block pre { margin: 0; padding: 19px 21px; overflow-x: auto; background: #fff; border-radius: 0; color: #333; font-size: 0.85rem; line-height: 1.6; }
 .footer { background: #fafafa; padding: 2rem 1.5rem; }
 
 /* ---------------- Responsive ---------------- */

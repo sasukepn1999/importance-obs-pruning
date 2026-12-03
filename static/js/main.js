@@ -311,18 +311,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // BibTeX copy button
 document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.querySelector(".copy-bib");
+  const btn = document.querySelector(".citation-copy");
   if (!btn) return;
-  btn.addEventListener("click", async () => {
-    const text = document.getElementById("bibtex-code").innerText;
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (e) {
-      const ta = document.createElement("textarea");
-      ta.value = text; document.body.appendChild(ta); ta.select();
-      document.execCommand("copy"); ta.remove();
+  const code = document.getElementById("bibtex-code");
+  let revert;
+  const confirmCopy = (msg) => {
+    btn.textContent = msg;
+    clearTimeout(revert);
+    revert = setTimeout(() => { btn.textContent = "Copy"; }, 1600);
+  };
+  btn.addEventListener("click", () => {
+    if (!navigator.clipboard) {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      confirmCopy("Select + copy");
+      return;
     }
-    btn.classList.add("copied"); btn.title = "Copied!";
-    setTimeout(() => { btn.classList.remove("copied"); btn.title = "Copy"; }, 1800);
+    navigator.clipboard.writeText(code.textContent).then(
+      () => confirmCopy("Copied"),
+      () => confirmCopy("Copy failed"));
   });
 });
