@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Importance-Aware OBS Pruning for Diffusion Models</title>
+  <title>Importance-Aware Pruning for Diffusion Models</title>
   <meta name="description" content="A training-free framework that injects spatial importance signals (CFG, edges, detectors) into OBS pruning, preserving subject fidelity in compressed text-to-image diffusion models.">
 
   <!-- Social previews -->
-  <meta property="og:title" content="Importance-Aware OBS Pruning for Diffusion Models">
+  <meta property="og:title" content="Importance-Aware Pruning for Diffusion Models">
   <meta property="og:description" content="Prune what doesn't matter: importance-guided, training-free pruning for diffusion models.">
   <meta property="og:url" content="https://sasukepn1999.github.io/importance-obs-pruning/">
   <meta property="og:image" content="https://sasukepn1999.github.io/importance-obs-pruning/static/images/teaser/ours_40.jpg">
@@ -38,7 +38,7 @@
 
           <h1 class="title publication-title-fancy">
             <span class="highlight-green">Importance-Aware</span><br>
-            <span class="abbr-highlight">OBS</span> Pruning for Diffusion Models
+            Pruning for Diffusion Models
           </h1>
 
           <div class="authors-fancy">
@@ -102,7 +102,7 @@
       <div class="vs-center">
         <figure><img src="static/images/teaser/dense.jpg" alt="Dense output"><figcaption>Dense model</figcaption></figure>
         <div class="vs-arrow"><i class="fas fa-arrow-down"></i></div>
-        <figure><img src="static/images/teaser/cfg_mask.jpg" alt="CFG importance map" class="pixelated"><figcaption>Importance map $A$ (CFG)</figcaption></figure>
+        <figure><img src="static/images/teaser/cfg_mask.jpg" alt="CFG importance map" class="pixelated"><figcaption>Importance map $M$ (CFG)</figcaption></figure>
       </div>
 
       <!-- Right: importance-weighted objective -->
@@ -144,7 +144,7 @@
       </p>
     </div>
 
-    <h2 class="title is-3 has-text-centered method-title">Method: Importance-Aware OBS Pruning</h2>
+    <h2 class="title is-3 has-text-centered method-title">Method: Importance-Aware Pruning</h2>
     <div class="content has-text-justified method-intro">
       <p>
         OBS ranks each weight by its saliency $S_q = w_q^2 / 2[H^{-1}]_{qq}$, with the Hessian $H$ built from layer
@@ -159,9 +159,10 @@
         <div class="box-fancy step-card">
           <span class="step-num">1</span>
           <h3 class="title is-5">Compute an importance map</h3>
-          <p>Take the magnitude of the CFG response, averaged over channels and min-max normalized:</p>
-          <p class="eq">$$M_t = \big|\epsilon_\theta(x_t,t,y) - \epsilon_\theta(x_t,t,\varnothing)\big|$$</p>
-          <p class="eq">$$A_t=\lambda M_t$$</p>
+          <p>Take the CFG difference, average its magnitude over the $C$ channels, and min-max normalize:</p>
+          <p class="eq">$$\Delta_t = \epsilon_\theta(\mathbf{x}_t,t,y) - \epsilon_\theta(\mathbf{x}_t,t,\varnothing)$$</p>
+          <p class="eq">$$\tilde M_t = \frac{1}{C}\sum_{k=1}^{C}\big|\Delta_{t,k}\big|$$</p>
+          <p class="eq">$$M_t = \frac{\tilde M_t - \min \tilde M_t}{\max \tilde M_t - \min \tilde M_t + \epsilon}$$</p>
           <p class="is-size-7 has-text-grey">Canny edges or detector boxes can replace $M_t$.</p>
         </div>
       </div>
@@ -170,15 +171,15 @@
           <span class="step-num">2</span>
           <h3 class="title is-5">Mask the reconstruction error</h3>
           <p>Errors in important regions count more:</p>
-          <p class="eq">$$\min_{\hat W}\sum_t \alpha_t\big\|A_t\odot(\hat W X_t - W X_t)\big\|_2^2$$</p>
-          <p class="is-size-7 has-text-grey">Linear layers act on channels, so $A_t$ commutes with $W$.</p>
+          <p class="eq">$$\min_{\hat W}\sum_t \alpha_t\big\|M_t\odot(\hat W X_t - W X_t)\big\|_2^2$$</p>
+          <p class="is-size-7 has-text-grey">Linear layers act on channels, so $M_t$ commutes with $W$.</p>
         </div>
       </div>
       <div class="column is-4">
         <div class="box-fancy step-card">
           <span class="step-num">3</span>
           <h3 class="title is-5">Swap in the new Hessian</h3>
-          <p>With filtered activations $X'_t = A_t\odot X_t$:</p>
+          <p>With filtered activations $X'_t = M_t\odot X_t$:</p>
           <p class="eq">$$H_{\text{imp}} = 2\sum_t \alpha_t\,\mathbb{E}\big[X'_t X_t'^{\top}\big]$$</p>
           <p class="is-size-7 has-text-grey">The OBS closed-form weight update is unchanged.</p>
         </div>
@@ -335,8 +336,8 @@
     <p class="band-kicker">Application &middot; Flexible importance guidance</p>
     <h2 class="title is-3 has-text-white has-text-centered">Bias Pruning Toward What <em>You</em> Care About</h2>
     <p class="band-lead">
-      The pruning formulation never changes. The only input you choose is the importance map $A_t$, which says
-      <em>where reconstruction errors should cost more</em>. Changing the signal behind $A_t$ changes what the
+      The pruning formulation never changes. The only input you choose is the importance map $M_t$, which says
+      <em>where reconstruction errors should cost more</em>. Changing the signal behind $M_t$ changes what the
       pruned model preserves: prompt content, whole objects, or fine structure.
     </p>
 
@@ -344,7 +345,7 @@
     <!-- <ol class="band-flow">
       <li><span>1</span><div><b>Generate calibration samples</b> with the dense model (1,000 GCC3M prompts).</div></li>
       <li><span>2</span><div><b>Build one importance map per sample</b> from the chosen signal, then normalize it to $[0,1]$.</div></li>
-      <li><span>3</span><div><b>Re-weight the activations</b> by $A_t$, accumulate $H_{\text{imp}}$, and prune with standard OBS.</div></li>
+      <li><span>3</span><div><b>Re-weight the activations</b> by $M_t$, accumulate $H_{\text{imp}}$, and prune with standard OBS.</div></li>
     </ol> -->
 
     <!-- Signal selector -->
@@ -423,7 +424,7 @@
   <div class="container is-max-widescreen content">
     <h2 class="title">BibTeX</h2>
     <pre><code>@inproceedings{lam2026importance,
-  title     = {Importance-Aware OBS Pruning for Diffusion Models},
+  title     = {Importance-Aware Pruning for Diffusion Models},
   author    = {Lam, Ba-Thinh and Das, Srijan and Le, Hieu},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2026},

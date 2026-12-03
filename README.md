@@ -1,6 +1,6 @@
-# Importance-Aware OBS Pruning for Diffusion Models
+# Importance-Aware Pruning for Diffusion Models
 
-Project page for **Importance-Aware OBS Pruning for Diffusion Models**.
+Project page for **Importance-Aware Pruning for Diffusion Models**.
 
 - Project page: https://sasukepn1999.github.io/importance-obs-pruning/
 - Paper: https://arxiv.org/abs/2607.20048
@@ -19,7 +19,7 @@ python3 -m http.server 8000
 
 ```bibtex
 @inproceedings{lam2026importance,
-  title     = {Importance-Aware OBS Pruning for Diffusion Models},
+  title     = {Importance-Aware Pruning for Diffusion Models},
   author    = {Lam, Ba-Thinh and Das, Srijan and Le, Hieu},
   booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
   year      = {2026},
